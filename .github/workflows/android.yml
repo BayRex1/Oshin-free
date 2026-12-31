@@ -35,7 +35,16 @@ jobs:
       - name: Build debug APK
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon :app:assembleDebug
+          set -o pipefail
+          ./gradlew --no-daemon :app:assembleDebug 2>&1 | tee build.log
+
+      - name: Show build errors
+        if: failure()
+        run: |
+          MSG=$( { grep -E '^e: |error:|ERROR:' build.log | head -30; grep -A25 'What went wrong' build.log | head -60; } | head -c 3800 )
+          MSG="${MSG//'%'/'%25'}"
+          MSG="${MSG//$'\n'/'%0A'}"
+          echo "::error title=Build errors::$MSG"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
