@@ -388,6 +388,14 @@ fun Main_About(
                             }
                         )
                         addline()
+                        SuperArrow(
+                            title = stringResource(R.string.clear_config),
+                            summary = stringResource(R.string.clear_config_summary),
+                            position = CouiListItemPosition.Bottom,
+                            onClick = {
+                                viewModel.clearAllSettings()
+                            }
+                        )
                     }
                 }
             }
@@ -428,52 +436,6 @@ fun Main_About(
         }
         val buttonAlpha by derivedStateOf {
             if (scroll.firstVisibleItemIndex > 0) 0f else (1f - (scroll.firstVisibleItemScrollOffset.toFloat() / 300)).coerceIn(0f, 1f)
-        }
-        with(sharedTransitionScope) {
-            Button(
-                modifier = Modifier
-                    .sharedBounds(
-                        sharedContentState = rememberSharedContentState(key = "update_card_transition"),
-                        animatedVisibilityScope = animatedVisibilityScope
-                    )
-                    .fillMaxWidth(0.8f)
-                    .wrapContentHeight()
-                    .padding(top = 430.dp)
-                    .offset(y = -(scroll.firstVisibleItemScrollOffset.toFloat() / 3).dp)
-                    .alpha(buttonAlpha)
-                    .align(Alignment.TopCenter)
-                    .scale(scale)
-                    .drawBehind {
-                        val strokeWidth = 1.5.dp.toPx()
-                        val inset = strokeWidth / 2
-                        drawRoundRect(
-                            brush = Brush.linearGradient(
-                                colors = listOf(
-                                    Color(borderColor[1]),
-                                    Color(borderColor[0])
-                                ),
-                                start = Offset(size.width / 2, 0f),
-                                end = Offset(size.width / 2, size.height)
-                            ),
-                            topLeft = Offset(inset, inset),
-                            size = Size(size.width - strokeWidth, size.height - strokeWidth),
-                            cornerRadius = CornerRadius(16.dp.toPx()),
-                            style = Stroke(width = strokeWidth)
-                        )
-                    }
-                    .shadow(
-                        elevation = 1.5.dp,
-                        shape = G2RoundedCornerShape(16.dp),
-                        clip = true,
-                        ambientColor = shadowColor,
-                        spotColor = shadowColor
-                    ),
-                onClick = { navController.navigate("software_update") },
-                interactionSource = interactionSource,
-                colors = backgroundColor
-            ) {
-                Text(text = stringResource(R.string.check_update), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = colorScheme.onSurface)
-            }
         }
     }
 }
