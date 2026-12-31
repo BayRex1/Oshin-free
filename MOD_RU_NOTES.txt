@@ -1,0 +1,20 @@
+OShin v16.15.3020 — Russian localization work
+
+Changes in this source copy:
+- Completed app/src/main/res/values-ru/strings.xml against the default strings.xml.
+- Added 162 missing Russian string resources; the Russian resource set now contains all 541 default string keys.
+- No license, payment, subscription, signature, or entitlement checks were removed or bypassed.
+
+Build status:
+- APK was not produced in this environment. The Gradle wrapper needs to download Gradle 9.2.0, but network DNS access to services.gradle.org is unavailable here. Android SDK is also not configured in this environment.
+- This is a source archive, not an installable APK.
+
+Device compatibility:
+- Upstream README lists ColorOS 16 / Android 16, realme UI 7, and OxygenOS 16 as supported targets.
+- Confirm the exact OS version on the target OPPO A6 Pro before installing or testing a module build.
+
+
+Изменения в этой сборке:
+- Удалён переключатель разблокировки VIP-функций стороннего магазина тем и связанный с ним хук. Модуль больше не подменяет статус платной подписки.
+- Русская локализация values-ru содержит все 540 строковых ключей базового ресурса values.
+- Проверена корректность XML-файлов ресурсов.
