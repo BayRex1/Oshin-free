@@ -557,4 +557,6 @@
     <string name="auto_focus_to_next_page">Отключить автоматическую прокрутку к следующему приложению</string>
     <string name="auto_close_folder">Автоматически закрывать папку рабочего стола</string>
     <string name="auto_close_folder_summary">Автоматически закрывать папку после возврата из открытого из неё приложения</string>
+    <string name="ignore_audio_focus">Игнорировать медиа-аудиофокус (несколько приложений могут играть одновременно)</string>
+    <string name="nvid_TW">TW Тайвань, Китай 🇨🇳</string>
 </resources>

@@ -555,4 +555,6 @@
     <string name="auto_focus_to_next_page">禁止自动滚动到下一APP</string>
     <string name="auto_close_folder">自动关闭桌面文件夹</string>
     <string name="auto_close_folder_summary">从桌面文件夹打开应用返回时自动关闭文件夹</string>
+    <string name="ignore_audio_focus">忽略媒体音频焦点(允许多个应用同时发声)</string>
+    <string name="nvid_TW">TW 中国台湾省 Taiwan Province of China 🇨🇳</string>
 </resources>

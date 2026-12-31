@@ -388,14 +388,6 @@ fun Main_About(
                             }
                         )
                         addline()
-                        SuperArrow(
-                            title = stringResource(R.string.clear_config),
-                            summary = stringResource(R.string.clear_config_summary),
-                            position = CouiListItemPosition.Bottom,
-                            onClick = {
-                                viewModel.clearAllSettings()
-                            }
-                        )
                     }
                 }
             }
