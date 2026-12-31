@@ -15,6 +15,11 @@ dependencyResolutionManagement {
     // 设置仓库模式为 FAIL_ON_PROJECT_REPOS，禁止在子模块的 build.gradle 文件中单独定义仓库。
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        // Xposed API is published only in the official Xposed repository.
+        exclusiveContent {
+            forRepository { maven("https://api.xposed.info/") }
+            filter { includeGroup("de.robv.android.xposed") }
+        }
         gradlePluginPortal()
         mavenCentral()
         google()
